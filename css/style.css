@@ -1,0 +1,794 @@
+/* ============================================================
+   MASTER SAURAV SHOP — Premium 3D Product Showcase
+   Design System & Styles
+   ============================================================ */
+
+/* ─── Design Tokens ─── */
+:root {
+    /* Colors */
+    --bg-primary: #050510;
+    --bg-secondary: #0a0a1a;
+    --bg-tertiary: #111128;
+
+    --gold: #d4af37;
+    --gold-light: #f0d080;
+    --gold-pale: #fef3c7;
+    --gold-dark: #a08520;
+    --gold-glow: rgba(212, 175, 55, 0.3);
+
+    --white: #ffffff;
+    --white-soft: rgba(255, 255, 255, 0.85);
+    --white-muted: rgba(255, 255, 255, 0.5);
+    --white-faint: rgba(255, 255, 255, 0.15);
+
+    --curtain-primary: #5c0a0a;
+    --curtain-secondary: #8b1a1a;
+    --curtain-dark: #3a0505;
+    --curtain-highlight: #a52a2a;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-elegant: 'Cormorant Garamond', Georgia, serif;
+
+    /* Spacing */
+    --section-padding: 2rem;
+
+    /* Transitions */
+    --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dark) var(--bg-primary);
+}
+
+html::-webkit-scrollbar {
+    width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 3px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(88, 28, 135, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(30, 58, 138, 0.08) 0%, transparent 50%),
+        var(--bg-primary);
+    overflow: hidden;
+}
+
+/* Particle Canvas */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Corner Frames */
+.corner-frame {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    z-index: 2;
+    opacity: 0;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+.corner-tl {
+    top: 40px;
+    left: 40px;
+}
+
+.corner-tr {
+    top: 40px;
+    right: 40px;
+}
+
+.corner-bl {
+    bottom: 40px;
+    left: 40px;
+}
+
+.corner-br {
+    bottom: 40px;
+    right: 40px;
+}
+
+.corner-tl::before {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+}
+
+.corner-tl::after {
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+}
+
+.corner-tr::before {
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 1px;
+}
+
+.corner-tr::after {
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+}
+
+.corner-bl::before {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+}
+
+.corner-bl::after {
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+}
+
+.corner-br::before {
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 1px;
+}
+
+.corner-br::after {
+    bottom: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 2rem;
+}
+
+.welcome-line {
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-text {
+    display: inline-block;
+    font-family: var(--font-elegant);
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white-soft);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Shop Name */
+.shop-name {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 30%, var(--gold-dark) 60%, var(--gold-light) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+.name-word {
+    display: inline-flex;
+}
+
+.letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100px) rotateX(90deg);
+    transform-origin: bottom center;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.shop-line {
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.shop-text {
+    display: inline-block;
+    font-family: var(--font-elegant);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: 1em;
+    text-transform: uppercase;
+    color: var(--white-muted);
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Divider */
+.divider-line {
+    width: 0;
+    height: 1px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transition: width 1.5s var(--ease-luxury);
+}
+
+.divider-line.active {
+    width: 200px;
+}
+
+/* Tagline */
+.tagline {
+    font-family: var(--font-elegant);
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--white-muted);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* ─── Scroll Indicator ─── */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+    opacity: 0;
+}
+
+.scroll-label {
+    font-family: var(--font-elegant);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white-muted);
+}
+
+.scroll-mouse {
+    width: 24px;
+    height: 38px;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    position: relative;
+}
+
+.scroll-wheel {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: scrollWheel 2s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(12px);
+    }
+}
+
+.scroll-arrows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.scroll-arrow {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-right: 1.5px solid var(--gold);
+    border-bottom: 1.5px solid var(--gold);
+    transform: rotate(45deg);
+    animation: scrollArrow 2s ease-in-out infinite;
+}
+
+.scroll-arrow:nth-child(2) {
+    animation-delay: 0.2s;
+    opacity: 0.5;
+}
+
+@keyframes scrollArrow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: rotate(45deg) translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(45deg) translateY(4px);
+    }
+}
+
+/* ============================================================
+   SHOWCASE / CURTAIN SECTION
+   ============================================================ */
+.showcase-section {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(88, 28, 135, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(30, 58, 138, 0.08) 0%, transparent 50%),
+        var(--bg-primary);
+}
+
+/* ─── Curtains ─── */
+.curtains-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+}
+
+.curtain-left {
+    left: 0;
+    transform: translateX(-105%);
+    flex-direction: row;
+}
+
+.curtain-right {
+    right: 0;
+    transform: translateX(105%);
+    flex-direction: row;
+}
+
+.curtain-fold {
+    flex: 1;
+    height: 100%;
+    position: relative;
+}
+
+/* Left curtain folds */
+.curtain-left .curtain-fold:nth-child(1) {
+    background: linear-gradient(90deg, var(--curtain-dark) 0%, var(--curtain-secondary) 40%, var(--curtain-primary) 100%);
+}
+
+.curtain-left .curtain-fold:nth-child(2) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-highlight) 30%, var(--curtain-secondary) 70%, var(--curtain-primary) 100%);
+}
+
+.curtain-left .curtain-fold:nth-child(3) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-secondary) 50%, var(--curtain-highlight) 80%, var(--curtain-primary) 100%);
+}
+
+.curtain-left .curtain-fold:nth-child(4) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-highlight) 40%, var(--curtain-secondary) 100%);
+}
+
+.curtain-left .curtain-fold:nth-child(5) {
+    background: linear-gradient(90deg, var(--curtain-secondary) 0%, var(--curtain-primary) 60%, var(--curtain-dark) 100%);
+}
+
+/* Right curtain folds (mirrored) */
+.curtain-right .curtain-fold:nth-child(1) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-dark) 60%, var(--curtain-secondary) 100%);
+}
+
+.curtain-right .curtain-fold:nth-child(2) {
+    background: linear-gradient(90deg, var(--curtain-secondary) 0%, var(--curtain-highlight) 40%, var(--curtain-primary) 100%);
+}
+
+.curtain-right .curtain-fold:nth-child(3) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-secondary) 50%, var(--curtain-highlight) 80%, var(--curtain-primary) 100%);
+}
+
+.curtain-right .curtain-fold:nth-child(4) {
+    background: linear-gradient(90deg, var(--curtain-primary) 0%, var(--curtain-highlight) 30%, var(--curtain-secondary) 70%, var(--curtain-primary) 100%);
+}
+
+.curtain-right .curtain-fold:nth-child(5) {
+    background: linear-gradient(90deg, var(--curtain-dark) 0%, var(--curtain-secondary) 40%, var(--curtain-primary) 100%);
+}
+
+/* Curtain edges (the gathered inner edge) */
+.curtain-edge {
+    width: 12px;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.curtain-left .curtain-edge {
+    background: linear-gradient(90deg, var(--curtain-dark), var(--curtain-primary));
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.curtain-right .curtain-edge {
+    background: linear-gradient(90deg, var(--curtain-primary), var(--curtain-dark));
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Fabric texture overlay on folds */
+.curtain-fold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(180deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 2px,
+            transparent 4px);
+    pointer-events: none;
+}
+
+/* Top valance shadow */
+.curtain::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+    z-index: 2;
+}
+
+/* ─── Reveal Text ─── */
+.reveal-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reveal-eyebrow {
+    display: block;
+    font-family: var(--font-elegant);
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+}
+
+.reveal-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+    margin-bottom: 1rem;
+}
+
+.reveal-line {
+    width: 60px;
+    height: 2px;
+    margin: 0 auto;
+    background: var(--gold);
+    border-radius: 1px;
+}
+
+/* ─── Watch Container ─── */
+.watch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#watch-canvas-container {
+    width: 100%;
+    height: 70%;
+    position: relative;
+    opacity: 0;
+}
+
+#watch-canvas-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    cursor: grab;
+}
+
+#watch-canvas-container canvas:active {
+    cursor: grabbing;
+}
+
+/* Watch Info */
+.watch-info {
+    text-align: center;
+    z-index: 11;
+    opacity: 0;
+    transform: translateY(30px);
+    margin-top: -2rem;
+}
+
+.watch-label {
+    display: block;
+    font-family: var(--font-elegant);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.watch-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 50%, var(--white) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.4rem;
+}
+
+.watch-subtitle {
+    font-family: var(--font-elegant);
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    color: var(--white-muted);
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+/* Watch Controls Hint */
+.watch-controls-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    z-index: 11;
+}
+
+.hint-icon {
+    color: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.watch-controls-hint p {
+    font-family: var(--font-elegant);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--white-muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .shop-name {
+        flex-direction: column;
+        gap: 0;
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+    }
+
+    .corner-frame {
+        width: 50px;
+        height: 50px;
+    }
+
+    .corner-tl {
+        top: 20px;
+        left: 20px;
+    }
+
+    .corner-tr {
+        top: 20px;
+        right: 20px;
+    }
+
+    .corner-bl {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .corner-br {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .watch-info {
+        margin-top: -1rem;
+    }
+
+    .watch-subtitle {
+        max-width: 300px;
+        padding: 0 1rem;
+    }
+
+    #watch-canvas-container {
+        height: 60%;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-text {
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+    }
+
+    .shop-text {
+        letter-spacing: 0.5em;
+    }
+
+    .scroll-indicator {
+        bottom: 25px;
+    }
+}
+
+/* ============================================================
+   UTILITY & EFFECTS
+   ============================================================ */
+
+/* Glass effect for potential future use */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--white-faint);
+    border-radius: 16px;
+}
+
+/* Gold text utility */
+.text-gold {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Smooth appearance */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

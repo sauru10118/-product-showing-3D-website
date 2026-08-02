@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Saurav Shop — Premium Timepieces</title>
+    <meta name="description" content="Welcome to Master Saurav Shop. Discover premium luxury timepieces showcased in stunning 3D. Rotate, explore, and experience excellence.">
+    <meta name="keywords" content="luxury watches, premium timepieces, Master Saurav, 3D showcase">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="hero" class="section hero-section">
+        <!-- Animated particles background -->
+        <canvas id="particle-canvas"></canvas>
+
+        <!-- Decorative corner frames -->
+        <div class="corner-frame corner-tl"></div>
+        <div class="corner-frame corner-tr"></div>
+        <div class="corner-frame corner-bl"></div>
+        <div class="corner-frame corner-br"></div>
+
+        <div class="hero-content">
+            <div class="welcome-line">
+                <span class="welcome-text" id="welcome-text">Welcome to</span>
+            </div>
+
+            <h1 class="shop-name" id="shop-name">
+                <span class="name-word master">
+                    <span class="letter" data-i="0">M</span><span class="letter" data-i="1">a</span><span class="letter" data-i="2">s</span><span class="letter" data-i="3">t</span><span class="letter" data-i="4">e</span><span class="letter" data-i="5">r</span>
+                </span>
+                <span class="name-word saurav">
+                    <span class="letter" data-i="6">S</span><span class="letter" data-i="7">a</span><span class="letter" data-i="8">u</span><span class="letter" data-i="9">r</span><span class="letter" data-i="10">a</span><span class="letter" data-i="11">v</span>
+                </span>
+            </h1>
+
+            <div class="shop-line">
+                <span class="shop-text" id="shop-text">Shop</span>
+            </div>
+
+            <div class="divider-line" id="divider-line"></div>
+
+            <p class="tagline" id="tagline">Curators of Timeless Elegance</p>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator" id="scroll-indicator">
+            <span class="scroll-label">Scroll to explore</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <div class="scroll-arrows">
+                <span class="scroll-arrow"></span>
+                <span class="scroll-arrow"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CURTAIN / SHOWCASE SECTION ===================== -->
+    <section id="showcase-section" class="section showcase-section">
+        <!-- 3D Watch (behind curtains) -->
+        <div class="watch-container" id="watch-container">
+            <div id="watch-canvas-container"></div>
+
+            <div class="watch-info" id="watch-info">
+                <span class="watch-label">The Signature Collection</span>
+                <h2 class="watch-title">Royal Chronograph</h2>
+                <p class="watch-subtitle">Precision crafted with Swiss-grade movement and sapphire crystal glass</p>
+            </div>
+
+            <div class="watch-controls-hint" id="watch-controls-hint">
+                <div class="hint-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                        <path d="M8 12l4-4 4 4M8 12l4 4 4-4" opacity="0.5"/>
+                    </svg>
+                </div>
+                <p>Drag to rotate 360° · Explore every detail</p>
+            </div>
+        </div>
+
+        <!-- Curtain Overlay -->
+        <div class="curtains-wrapper" id="curtains-wrapper">
+            <div class="curtain curtain-left" id="curtain-left">
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-edge"></div>
+            </div>
+            <div class="curtain curtain-right" id="curtain-right">
+                <div class="curtain-edge"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+                <div class="curtain-fold"></div>
+            </div>
+        </div>
+
+        <!-- Reveal text (shown when curtains are closed) -->
+        <div class="reveal-text" id="reveal-text">
+            <span class="reveal-eyebrow">Presenting</span>
+            <h2 class="reveal-title">A Masterpiece</h2>
+            <div class="reveal-line"></div>
+        </div>
+    </section>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- App Scripts -->
+    <script src="js/app.js"></script>
+    <script type="module" src="js/watch3d.js"></script>
+</body>
+</html>
